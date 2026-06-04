@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ข้าวต้ม! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #8B4545 0%, #D4A5A5 50%, #8B4545 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* ตกแต่งลอยๆ */
+        .floating-decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* กล่องกลาง */
+        .gift-box {
+            background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+            border: 3px solid #8B4545;
+            border-radius: 15px;
+            padding: 40px 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .gift-box:active {
+            transform: scale(0.98);
+        }
+
+        .gift-ribbon {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #8B4545 0%, #FFD700 50%, #8B4545 100%);
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            border-radius: 4px;
+        }
+
+        .gift-bow {
+            width: 30px;
+            height: 30px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gift-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .gift-text {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-instruction {
+            color: #FFF8DC;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* เอฟเฟกต์เมื่อกด */
+        .show-message {
+            animation: popUp 0.6s ease;
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateX(90deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        /* ข้อความอวยพร */
+        .wish-message {
+            margin-top: 40px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+            pointer-events: none;
+        }
+
+        .wish-message.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .wish-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #C0392B;
+            text-shadow: 3px 3px 0px rgba(139, 69, 69, 0.3);
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .wish-text {
+            font-size: 22px;
+            color: #8B4545;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #E74C3C;
+        }
+
+        /* ตกแต่งเพิ่มเติม */
+        .decorative-elements {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        .cat-decoration {
+            top: 10%;
+            left: 10%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .food-decoration {
+            top: 10%;
+            right: 10%;
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .gift-decoration {
+            bottom: 20%;
+            left: 15%;
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        .party-decoration {
+            bottom: 20%;
+            right: 15%;
+            animation: float 3.2s ease-in-out infinite;
+        }
+
+        /* ดอกไม้ลอยขึ้น */
+        @keyframes confetti {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) translateX(100px) rotate(360deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .confetti-piece {
+            display: inline-block;
+            animation: confetti 2s ease-out forwards;
+        }
+
+        /* ชื่อเพื่อน */
+        .friend-name {
+            font-size: 36px;
+            font-weight: bold;
+            color: #E74C3C;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ปุ่มรีเซ็ต */
+        .reset-btn {
+            margin-top: 20px;
+            background: #8B4545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #C0392B;
+            transform: scale(1.1);
+        }
+
+        .reset-btn.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ตกแต่งพื้นหลัง -->
+    <div class="decorative-elements cat-decoration">🐱</div>
+    <div class="decorative-elements food-decoration">🍲</div>
+    <div class="decorative-elements gift-decoration">🎁</div>
+    <div class="decorative-elements party-decoration">🎉</div>
+
+    <div class="container">
+        <div class="friend-name">ข้าวต้ม</div>
+
+        <!-- กล่องของขวัญ -->
+        <div class="gift-box" id="giftBox">
+            <div class="gift-bow"></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-content">
+                <div class="gift-text">🎁 กดตรงนี้เพื่อเปิดความสุข 🎁</div>
+                <div class="gift-instruction">แตะกล่องเพื่อรับคำอวยพร</div>
+            </div>
+        </div>
+
+        <!-- ข้อความอวยพร -->
+        <div class="wish-message" id="wishMessage">
+            <div class="wish-title">🎉 Happy Birthday! 🎉</div>
+            <div class="wish-text">
+                <p>สุขสันต์วันเกิด ข้าวต้ม! 💕</p>
+                <p>ขออวยพรให้สวยสดใสตลอดวัน</p>
+                <p>ให้ทุกวันเธอมีความสุข 😸</p>
+                <p>ให้กินอร่อยๆ ทำตามใจ และมีความสุขเสมอ! 🍰</p>
+                <p>วันนี้คือวันของเธอ ดั่งดาวที่สวยที่สุด ✨</p>
+            </div>
+            <button class="reset-btn" id="resetBtn">🔄 เปิดอีกครั้ง</button>
+        </div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const wishMessage = document.getElementById('wishMessage');
+        const resetBtn = document.getElementById('resetBtn');
+        let hasOpened = false;
+
+        // เมื่อกดกล่อง
+        giftBox.addEventListener('click', function () {
+            if (!hasOpened) {
+                hasOpened = true;
+                giftBox.classList.add('show-message');
+
+                // ซ่อนกล่องค่อยๆ
+                setTimeout(() => {
+                    giftBox.style.opacity = '0';
+                    giftBox.style.transform = 'scale(0)';
+                    giftBox.style.pointerEvents = 'none';
+                }, 300);
+
+                // แสดงข้อความอวยพร
+                setTimeout(() => {
+                    wishMessage.classList.add('show');
+                    createConfetti();
+                }, 500);
+            }
+        });
+
+        // ปุ่มรีเซ็ต
+        resetBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            hasOpened = false;
+            wishMessage.classList.remove('show');
+            giftBox.style.opacity = '1';
+            giftBox.style.transform = 'scale(1)';
+            giftBox.style.pointerEvents = 'auto';
+            clearConfetti();
+        });
+
+        // สร้างดอกไม้ลอยขึ้น
+        function createConfetti() {
+            const confettiPieces = ['🎉', '✨', '💕', '🎁', '🐱', '🍰', '⭐', '❤️'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    const left = Math.random() * window.innerWidth;
+                    confetti.style.left = left + 'px';
+                    confetti.style.bottom = '0px';
+
+                    const piece = document.createElement('span');
+                    piece.className = 'confetti-piece';
+                    piece.textContent = confettiPieces[Math.floor(Math.random() * confettiPieces.length)];
+                    piece.style.fontSize = Math.random() * 20 + 20 + 'px';
+
+                    confetti.appendChild(piece);
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 2000);
+                }, i * 30);
+            }
+        }
+
+        // ลบ confetti ทั้งหมด
+        function clearConfetti() {
+            const confettis = document.querySelectorAll('.confetti');
+            confettis.forEach(c => c.remove());
+        }
+    </script>
+</body>
+
+</html>
